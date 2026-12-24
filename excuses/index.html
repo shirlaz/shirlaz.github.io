@@ -1,0 +1,711 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>מחולל התירוצים</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gveret+Levin&family=Rubik:wght@400;500;700;800&display=swap">
+<meta name="description" content="בוחרים מצב וסגנון, מקבלים תירוץ ומעתיקים.">
+<meta property="og:title" content="מחולל התירוצים">
+<meta property="og:description" content="בוחרים מצב וסגנון, מקבלים תירוץ ומעתיקים.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://shirlaz.github.io/excuses/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%A4%A5%3C/text%3E%3C/svg%3E">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f2583e,#3d1424);--on:light-dark(#2a0d08,#ffe9dc);--shade:light-dark(#d8432b,#2b0c18);--paper:light-dark(#fffdf6,#f3ead6);--ink:#1b2f8f;--line:#bcd3ea;--dark:#2a0d08;--pop:#ffd93b;--hair:light-dark(#4a1d2f,#7d3f30)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--on);font:17px/1.5 Rubik,Arial,sans-serif;overflow-x:clip}
+#app{min-height:100%;padding:clamp(16px,3vh,36px) max(3vw,16px) 0;display:grid;grid-template:auto minmax(0,1fr)/214px minmax(0,1fr) clamp(230px,25vw,370px);gap:clamp(12px,2.5vh,26px) 0}
+header{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between}
+h1{margin:0;font-size:clamp(32px,3.6vw,50px);font-weight:800;line-height:1.05}
+button{font:500 17px/1.2 Rubik,Arial,sans-serif;color:var(--dark);border:0;cursor:pointer;min-height:46px;padding:10px 20px;border-radius:10px}
+button:focus-visible{outline:3px solid #1b2f8f;outline-offset:3px;box-shadow:0 0 0 3px #fff}
+#styles{display:flex;gap:4px;background:var(--shade);padding:5px;border-radius:14px}
+#styles button{background:none;color:var(--on)}
+#styles [aria-pressed=true]{background:var(--paper);color:var(--dark)}
+#cats{display:flex;flex-direction:column;gap:6px;padding-block:14px}
+#cats button{text-align:start;min-height:46px;padding-block:5px;font-size:16px;border-radius:0 12px 12px 0;background:var(--c);margin-inline-start:18px;padding-inline:16px 12px;transition:margin .18s}
+#cats button:hover{margin-inline-start:9px}
+#cats [aria-pressed=true]{margin-inline-start:0;background:var(--paper);font-weight:700}
+main{background:var(--paper);color:var(--ink);border-radius:14px;display:flex;flex-direction:column;box-shadow:-10px 10px 0 var(--shade);min-height:430px;max-height:680px;margin-bottom:36px;position:relative;z-index:1}
+#sheet{flex:1;display:flex;align-items:flex-start;font:var(--fs)/1.6 "Gveret Levin","Rubik",cursive;padding:1.6em clamp(50px,6vw,90px) 0 clamp(20px,3vw,48px);background:linear-gradient(#ee7d86,#ee7d86) calc(100% - clamp(34px,4.4vw,66px)) 0/2px 100% no-repeat,repeating-linear-gradient(#0000 0 calc(1.6em - 2px),var(--line) calc(1.6em - 2px) 1.6em);border-radius:14px 14px 0 0;overflow:auto;--fs:clamp(30px,3.3vw,48px)}
+#sheet.long{--fs:clamp(25px,2.5vw,36px)}
+#text{margin:0;max-width:26em;overflow-wrap:break-word;position:relative;top:.16em}
+#text.in{animation:in .3s ease-out}
+@keyframes in{from{opacity:0;transform:translateY(12px)}}
+#acts{display:flex;flex-wrap:wrap;gap:10px;padding:18px clamp(16px,3vw,48px) 20px}
+#more{background:#1b2f8f;color:#fff;font-weight:700;padding-inline:30px}
+#copy{background:var(--pop);font-weight:700;min-width:130px}
+#back,#luck{background:#e9e4d6}
+button:disabled{opacity:.45;cursor:default}
+#face{align-self:end;display:block;width:calc(100% + max(3vw,16px));margin-left:calc(-1*max(3vw,16px));direction:ltr}
+#nose{transition:width .55s cubic-bezier(.3,1.5,.5,1)}
+#leaf{transition:transform .55s cubic-bezier(.3,1.5,.5,1),opacity .2s}
+#tears,#worry{opacity:0;transition:opacity .3s}
+[data-s="2"] #tears,[data-s="2"] #worry{opacity:1}[data-s="2"] #smirk,[data-s="2"] #cool{opacity:0}
+@media(max-width:860px){
+#app{grid-template:auto auto auto auto/minmax(0,1fr)}
+#cats{flex-direction:row;flex-wrap:wrap;padding:0}
+#cats button{margin:0!important;border-radius:10px;min-height:44px;padding:8px 14px;font-size:16px}
+main{margin-bottom:0;max-height:none;min-height:380px}
+#styles{width:100%}#styles button{flex:1;padding-inline:8px}
+#face{width:240px;justify-self:end;margin-top:8px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<div id="app">
+<header><h1>מחולל התירוצים</h1><div id="styles" role="group" aria-label="סגנון התירוץ"></div></header>
+<nav id="cats" aria-label="מצב"></nav>
+<main><div id="sheet"><p id="text" aria-live="polite"></p></div>
+<div id="acts"><button id="more">עוד תירוץ</button><button id="copy">העתקה</button><button id="back">הקודם</button><button id="luck">מצב אקראי</button></div></main>
+<svg id="face" viewBox="0 0 370 430" aria-hidden="true">
+<path d="M0 430V352Q90 340 150 372Q190 394 196 430Z" fill="#1b2f8f"/><path d="M0 352Q60 344 104 354L92 392Q40 398 0 388Z" fill="#fff"/>
+<path d="M20 300H112V362Q66 390 20 362Z" fill="#e79a63"/>
+<path d="M0 70Q60 34 118 62Q172 90 176 170Q180 250 158 296Q134 340 70 338Q30 336 0 318Z" fill="#ffc48c"/>
+<path d="M0 318V250Q40 316 158 296Q134 340 70 338Q30 336 0 318Z" fill="#f0a870"/>
+<path d="M0 150V28Q52 -6 116 22Q176 50 172 118Q140 84 92 92Q44 98 34 150Q30 176 0 178Z" fill="var(--hair)"/><path d="M20 40Q70 14 122 42" stroke="#a35a5c" stroke-width="8" fill="none" stroke-linecap="round"/>
+<path d="M0 180Q26 168 30 200Q32 232 0 236Z" fill="#f0a870"/>
+<ellipse cx="88" cy="168" rx="21" ry="24" fill="#fff"/><ellipse cx="146" cy="168" rx="17" ry="24" fill="#fff"/><circle cx="98" cy="171" r="10" fill="#2a0d08"/><circle cx="153" cy="171" r="9" fill="#2a0d08"/><circle cx="101" cy="167" r="3" fill="#fff"/><circle cx="156" cy="167" r="3" fill="#fff"/>
+<g stroke="#4a1d2f" stroke-width="9" stroke-linecap="round" fill="none"><g id="cool"><path d="M66 134Q86 122 108 134"/><path d="M134 122Q148 112 162 122"/></g><g id="worry"><path d="M64 138Q82 132 104 116"/><path d="M134 114Q150 126 166 134"/></g></g>
+<path id="smirk" d="M82 272Q122 296 152 262" stroke="#8c2f2a" stroke-width="8" fill="none" stroke-linecap="round"/>
+<g id="tears"><path d="M92 288Q120 250 148 284Q120 298 92 288Z" fill="#8c2f2a"/><path d="M80 196Q64 224 80 232Q96 224 80 196Z" fill="#58c4f2"/><path d="M62 240Q50 262 62 268Q74 262 62 240Z" fill="#58c4f2"/></g>
+<rect id="nose" x="118" y="196" width="60" height="40" rx="20" fill="#ff9d6b"/>
+<path d="M136 204H166" stroke="#ffd0ae" stroke-width="6" stroke-linecap="round"/>
+<g id="leaf"><path d="M0 0Q2 -16 12 -24" stroke="#5c3a1c" stroke-width="5" fill="none"/><path d="M12 -24Q10 -52 42 -56Q42 -26 12 -24Z" fill="#4da352"/></g>
+</svg></div>
+<script type="application/json" id="bank">[
+{
+"category": "שבת אצל השווער והשוויגער",
+"style": "אמין",
+"text": "היה לנו שבוע עמוס במיוחד, ואנחנו ממש צריכים שבת שקטה בבית. נשמח מאוד לבוא בשבת אחרת."
+},
+{
+"category": "שבת אצל השווער והשוויגער",
+"style": "אמין",
+"text": "הילדים קצת מצוננים, ולא היינו רוצים להדביק את כולם. נדבר בתחילת השבוע ונקבע שבת חדשה."
+},
+{
+"category": "שבת אצל השווער והשוויגער",
+"style": "אמין",
+"text": "הרכב נכנס למוסך ולא יהיה מוכן לפני יום ראשון. חבל לנו מאוד, נשלים בהזדמנות הראשונה."
+},
+{
+"category": "שבת אצל השווער והשוויגער",
+"style": "אמין",
+"text": "כבר הבטחנו לשכנים שנתארח אצלם השבת, ולא נעים לבטל ברגע האחרון. אפשר לקבוע אצלכם שבת אחרת?"
+},
+{
+"category": "שבת אצל השווער והשוויגער",
+"style": "מוגזם",
+"text": "התחלנו לארוז לשבת ביום שלישי. עכשיו יום שישי, ועדיין חסרה גרב אחת. בלעדיה לא יוצאים."
+},
+{
+"category": "שבת אצל השווער והשוויגער",
+"style": "מוגזם",
+"text": "הקוגל של השוויגער כל כך טעים, שבפעם הקודמת הרופא, החייט והמשקל ביקשו שניקח הפסקה."
+},
+{
+"category": "שבת אצל השווער והשוויגער",
+"style": "מוגזם",
+"text": "חישבנו את כמות המזוודות, העגלות והמוצצים שצריך להביא. חברת ההובלות פנויה רק אחרי פסח."
+},
+{
+"category": "שבת אצל השווער והשוויגער",
+"style": "מוגזם",
+"text": "הילדים החליטו בהצבעה דמוקרטית להישאר בבית. ביקשנו ספירה חוזרת, והפסדנו שוב."
+},
+{
+"category": "שבת אצל השווער והשוויגער",
+"style": "דרמטי",
+"text": "עמדנו ליד הדלת, המזוודה ביד והדמעות בעיניים. ואז המזוודה נקרעה. יש רגעים שבהם צריך להבין את הרמז."
+},
+{
+"category": "שבת אצל השווער והשוויגער",
+"style": "דרמטי",
+"text": "אל תשמרו לנו מקום ליד השולחן. שמרו לנו רק מקום בלב, ואם אפשר, גם קופסה של קוגל."
+},
+{
+"category": "שבת אצל השווער והשוויגער",
+"style": "דרמטי",
+"text": "לבנו אצלכם, חלותינו אצלכם, ורק אנחנו, למרבה הצער, על הספה שלנו. ככה נראית שבת של געגועים."
+},
+{
+"category": "שבת אצל השווער והשוויגער",
+"style": "דרמטי",
+"text": "כשיספרו לנכדים על השבת הזאת, אמרו להם שרצינו לבוא. אמרו להם שהפקק בכניסה לעיר היה חזק מאיתנו."
+},
+{
+"category": "איחור",
+"style": "אמין",
+"text": "סליחה על העיכוב, יש פקק לא צפוי בדרך. אגיע בעוד כרבע שעה."
+},
+{
+"category": "איחור",
+"style": "אמין",
+"text": "האוטובוס פשוט לא הגיע, ואני עדיין בתחנה עד שיגיע הבא אחריו. אפשר להתחיל בלעדיי."
+},
+{
+"category": "איחור",
+"style": "אמין",
+"text": "יצאתי בזמן, אבל לקח לי המון זמן למצוא חניה. עוד כמה דקות אצלכם."
+},
+{
+"category": "איחור",
+"style": "אמין",
+"text": "שיחה דחופה התארכה מעבר למתוכנן. סליחה, אני כבר בדרך."
+},
+{
+"category": "איחור",
+"style": "מוגזם",
+"text": "יצאתי מהבית בזמן, אבל כל הרמזורים בעיר החליטו להיות אדומים לכבודי. ספרתי ארבעים ושבעה."
+},
+{
+"category": "איחור",
+"style": "מוגזם",
+"text": "הווייז אמר לי לפנות ימינה, ומאז ראיתי שלוש ערים, שני אגמים ושלט שכתוב עליו ברוכים הבאים לאילת."
+},
+{
+"category": "איחור",
+"style": "מוגזם",
+"text": "המעלית עצרה בכל קומה, כולל קומות שאין בבניין שלנו."
+},
+{
+"category": "איחור",
+"style": "מוגזם",
+"text": "חתול התיישב לי על מכסה המנוע וסירב לפנות את המקום. המשא ומתן נמשך, והוא דורש טונה."
+},
+{
+"category": "איחור",
+"style": "דרמטי",
+"text": "השעון המעורר צלצל. אני שמעתי. הוא ידע ששמעתי. ובכל זאת, אף אחד מאיתנו לא קם."
+},
+{
+"category": "איחור",
+"style": "דרמטי",
+"text": "רצתי אחרי האוטובוס בכל כוחי. הנהג הסתכל עליי במראה, ולרגע אחד קיוויתי. ואז הוא נסע."
+},
+{
+"category": "איחור",
+"style": "דרמטי",
+"text": "הזמן, אויבי הוותיק, ניצח גם הבוקר. אבל אני בדרך, ואת הכבוד שלי הוא לא ייקח."
+},
+{
+"category": "איחור",
+"style": "דרמטי",
+"text": "אל תשאלו איפה הייתי. שאלו מה עבר עליי. התשובה היא כביש ארבע בשעה שמונה בבוקר."
+},
+{
+"category": "לימודים ומבחנים",
+"style": "אמין",
+"text": "לא הרגשתי טוב אתמול ולא הספקתי לסיים את העבודה. אפשר להגיש אותה מחר?"
+},
+{
+"category": "לימודים ומבחנים",
+"style": "אמין",
+"text": "הקובץ לא נשמר כמו שצריך, וחלק מהעבודה צריך להיכתב מחדש. אשמח לארכה של יום."
+},
+{
+"category": "לימודים ומבחנים",
+"style": "אמין",
+"text": "התבלבלתי בתאריכים וחשבתי שהמבחן בשבוע הבא. יש אפשרות לגשת למועד נוסף?"
+},
+{
+"category": "לימודים ומבחנים",
+"style": "אמין",
+"text": "היה לנו אירוע משפחתי שנגמר מאוחר, ולא נשאר לי זמן להתכונן. אשלים את החומר עד סוף השבוע."
+},
+{
+"category": "לימודים ומבחנים",
+"style": "מוגזם",
+"text": "הכלב אכל לי את שיעורי הבית. אין לנו כלב, וזה מה שהכי מדאיג בכל הסיפור."
+},
+{
+"category": "לימודים ומבחנים",
+"style": "מוגזם",
+"text": "למדתי כל כך הרבה למבחן, שהמוח שלי הודיע שהאחסון מלא ומחק את הכול כדי לפנות מקום."
+},
+{
+"category": "לימודים ומבחנים",
+"style": "מוגזם",
+"text": "המחברת נמצאת בתיק, התיק בארון, והארון במשלוח שיגיע בין שמונה בבוקר לסוף החורף."
+},
+{
+"category": "לימודים ומבחנים",
+"style": "מוגזם",
+"text": "סיימתי את כל העבודה, אבל בדיו סתרים. היא יוצאת מהכלל, רק צריך להאמין."
+},
+{
+"category": "לימודים ומבחנים",
+"style": "דרמטי",
+"text": "ישבתי מול הדף הריק. הדף הריק ישב מולי. אחרי שלוש שעות הבנו שאין לנו מה לומר זה לזה."
+},
+{
+"category": "לימודים ומבחנים",
+"style": "דרמטי",
+"text": "היה לי עט אחד. הוא ליווה אותי מתחילת השנה. אתמול, באמצע שאלה שתיים, נגמר לו הדיו."
+},
+{
+"category": "לימודים ומבחנים",
+"style": "דרמטי",
+"text": "הידע היה שם, באמת שהוא היה שם. ואז חילקו את השאלונים, והוא קם ויצא מהחדר בלי להיפרד."
+},
+{
+"category": "לימודים ומבחנים",
+"style": "דרמטי",
+"text": "יום אחד ילמדו על העבודה הזאת בבתי הספר. בינתיים היא זקוקה לדבר אחד בלבד: עוד יומיים."
+},
+{
+"category": "עייפות בחברותא בבוקר",
+"style": "אמין",
+"text": "הקטן התעורר כמה פעמים הלילה, וכמעט לא ישנתי. בוא נתחיל לאט, ואחרי הקפה אתעורר."
+},
+{
+"category": "עייפות בחברותא בבוקר",
+"style": "אמין",
+"text": "חזרנו מאוחר מאוד מחתונה, והיה לי קשה לקום. תן לי כמה דקות ואני איתך."
+},
+{
+"category": "עייפות בחברותא בבוקר",
+"style": "אמין",
+"text": "נשארתי ללמוד אתמול עד מאוחר, ועכשיו זה מורגש. אולי נתחיל היום בחזרה על מה שלמדנו?"
+},
+{
+"category": "עייפות בחברותא בבוקר",
+"style": "אמין",
+"text": "לא נרדמתי עד אמצע הלילה, בלי שום סיבה. היום אלך לישון מוקדם, ומחר אגיע ערני."
+},
+{
+"category": "עייפות בחברותא בבוקר",
+"style": "מוגזם",
+"text": "אני לא ישן, אני מעיין בעיניים עצומות. זו שיטה עתיקה, ורק מעטים מבינים אותה."
+},
+{
+"category": "עייפות בחברותא בבוקר",
+"style": "מוגזם",
+"text": "חלמתי כל הלילה שאנחנו לומדים יחד. מבחינתי כבר סיימנו סדר, ומגיעה לי הפסקה."
+},
+{
+"category": "עייפות בחברותא בבוקר",
+"style": "מוגזם",
+"text": "שתיתי ארבע כוסות קפה. הידיים ערות, הרגליים ערות, ורק הראש עוד מחכה למניין."
+},
+{
+"category": "עייפות בחברותא בבוקר",
+"style": "מוגזם",
+"text": "הנהון הראש שלי הוא לא הירדמות. ככה אני מסכים עם רש״י."
+},
+{
+"category": "עייפות בחברותא בבוקר",
+"style": "דרמטי",
+"text": "התוספות ארוך, הלילה היה קצר, ואני רק בשר ודם. תמשיך אתה לקרוא. אני אהיה כאן, על הסטנדר."
+},
+{
+"category": "עייפות בחברותא בבוקר",
+"style": "דרמטי",
+"text": "המיטה התחננה שאשאר. קרעתי את עצמי ממנה ובאתי. הגוף הגיע, והנשמה בדרך, בקו הבא."
+},
+{
+"category": "עייפות בחברותא בבוקר",
+"style": "דרמטי",
+"text": "שאלת אותי קושיה, וראיתי את השפתיים שלך זזות. מרחוק, מאוד מרחוק, שמעתי את הכרית קוראת בשמי."
+},
+{
+"category": "עייפות בחברותא בבוקר",
+"style": "דרמטי",
+"text": "הגמרא פתוחה. העיניים, פחות. אם אירדם באמצע הסוגיה, תעיר אותי רק כשיגיע התירוץ."
+},
+{
+"category": "חתונות ואירועים משפחתיים",
+"style": "אמין",
+"text": "המון מזל טוב! לצערנו יש לנו באותו ערב אירוע נוסף שהתחייבנו אליו מזמן. נשמח איתכם מרחוק."
+},
+{
+"category": "חתונות ואירועים משפחתיים",
+"style": "אמין",
+"text": "לא מצאנו בייביסיטר לערב הזה, ולכן לא נוכל להגיע. שיהיה בשעה טובה ובשמחה גדולה!"
+},
+{
+"category": "חתונות ואירועים משפחתיים",
+"style": "אמין",
+"text": "האירוע רחוק מאיתנו, ומחר קמים מוקדם מאוד. מצטערים לפספס, ומאחלים לכם ערב מקסים."
+},
+{
+"category": "חתונות ואירועים משפחתיים",
+"style": "אמין",
+"text": "תכננו להגיע, אבל אני לא במיטבי היום ועדיף שאנוח. מזל טוב ענק, ומחכים לתמונות!"
+},
+{
+"category": "חתונות ואירועים משפחתיים",
+"style": "מוגזם",
+"text": "החליפה מהחתונה הקודמת התכווצה בארון. אין שום הסבר אחר, ואין צורך לחפש אותו."
+},
+{
+"category": "חתונות ואירועים משפחתיים",
+"style": "מוגזם",
+"text": "זו החתונה השביעית שלנו השבוע. אתמול ענינו מזל טוב לקופאית בסופר ורקדנו סביב העגלה."
+},
+{
+"category": "חתונות ואירועים משפחתיים",
+"style": "מוגזם",
+"text": "הדודה ששואלת מה חדש כבר אישרה הגעה, ועדיין אין לי שום דבר חדש. צריך עוד חצי שנה להתכונן."
+},
+{
+"category": "חתונות ואירועים משפחתיים",
+"style": "מוגזם",
+"text": "הזמנו מונית לאולם, והנהג התחיל לספר על החתונה של הבן שלו. אנחנו עדיין במונית, והוא רק בקבלת הפנים."
+},
+{
+"category": "חתונות ואירועים משפחתיים",
+"style": "דרמטי",
+"text": "עמדתי מול המראה, בבגדי חג ובנעליים מצוחצחות. ואז נפל הכפתור. ואיתו נפל משהו גם בי."
+},
+{
+"category": "חתונות ואירועים משפחתיים",
+"style": "דרמטי",
+"text": "הלב שלי ירקוד איתכם עד אור הבוקר. הרגליים, לעומת זאת, הגישו מכתב התפטרות."
+},
+{
+"category": "חתונות ואירועים משפחתיים",
+"style": "דרמטי",
+"text": "כשיגיע הרגע של המנה העיקרית, הביטו בכיסא הריק שלי. ואז תאכלו גם את המנה שלי, ככה הייתי רוצה."
+},
+{
+"category": "חתונות ואירועים משפחתיים",
+"style": "דרמטי",
+"text": "חיכיתי לערב הזה חודשים. ודווקא הערב, מכל הערבים, הגיע הטכנאי שהבטיח לבוא בין שמונה לשתים עשרה."
+},
+{
+"category": "למה לא באנו לחתונה שלך",
+"style": "אמין",
+"text": "כל כך רצינו לבוא, אבל אחד הילדים העלה חום ממש לפני היציאה. מזל טוב ענק, ונשמח לראות תמונות!"
+},
+{
+"category": "למה לא באנו לחתונה שלך",
+"style": "אמין",
+"text": "הבייביסיטר ביטלה ברגע האחרון ולא מצאנו מחליפה. הצטערנו מאוד לפספס. שתזכו לבנות בית נאמן!"
+},
+{
+"category": "למה לא באנו לחתונה שלך",
+"style": "אמין",
+"text": "נתקענו בפקק ארוך, וכשהבנו שנגיע רק לסוף, נאלצנו לחזור. חשבנו עליכם כל הערב. מזל טוב!"
+},
+{
+"category": "למה לא באנו לחתונה שלך",
+"style": "אמין",
+"text": "התבלבלנו בתאריך וגילינו את זה רק למחרת. לא נעים לנו בכלל, ונשמח לבוא לברך אתכם בבית."
+},
+{
+"category": "למה לא באנו לחתונה שלך",
+"style": "מוגזם",
+"text": "הגענו לאולם, רקדנו שעה, אכלנו שלוש מנות, ורק אז שמנו לב שאלה לא אתם בתמונות."
+},
+{
+"category": "למה לא באנו לחתונה שלך",
+"style": "מוגזם",
+"text": "ההזמנה הייתה כל כך יפה שמסגרנו אותה ותלינו בסלון, עם הצד של התאריך לקיר."
+},
+{
+"category": "למה לא באנו לחתונה שלך",
+"style": "מוגזם",
+"text": "יצאנו מוקדם כדי למצוא חניה. מצאנו אחת מצוינת, במרחק שני אוטובוסים ורכבת מהאולם."
+},
+{
+"category": "למה לא באנו לחתונה שלך",
+"style": "מוגזם",
+"text": "התווכחנו כמה כסף לשים במעטפה. אנחנו עדיין חלוקים, אבל עד הברית נגיע להסכמה."
+},
+{
+"category": "למה לא באנו לחתונה שלך",
+"style": "דרמטי",
+"text": "היינו לבושים. היינו מבושמים. היינו ליד הדלת. ואז הקטן שפך עלינו את כל הפטל, ואיתו את החלום."
+},
+{
+"category": "למה לא באנו לחתונה שלך",
+"style": "דרמטי",
+"text": "ברגע שבו נשברה הכוס אצלכם, נשבר גם משהו אצלנו. זה היה הבורג של הרכב, באמצע כביש שש."
+},
+{
+"category": "למה לא באנו לחתונה שלך",
+"style": "דרמטי",
+"text": "אומרים שהיה שמח. אומרים שהיה טעים. אנחנו רק יושבים כאן, מול התמונות, ושותקים."
+},
+{
+"category": "למה לא באנו לחתונה שלך",
+"style": "דרמטי",
+"text": "פספסנו את החופה שלכם, ועם זה נצטרך לחיות. אנחנו מבקשים רק דבר אחד: אל תספרו לנו מה היה בבופה."
+},
+{
+"category": "עבודה",
+"style": "אמין",
+"text": "לא הרגשתי טוב בלילה, ולכן אשאר היום בבית לנוח. בדברים דחופים אענה במייל."
+},
+{
+"category": "עבודה",
+"style": "אמין",
+"text": "יש לי סידור אישי שאי אפשר לדחות, ולכן אצא היום מוקדם. אשלים את השעות מחר."
+},
+{
+"category": "עבודה",
+"style": "אמין",
+"text": "המשימה התבררה כמורכבת ממה שחשבתי. כדי להגיש אותה כמו שצריך, דרוש לי עוד יום."
+},
+{
+"category": "עבודה",
+"style": "אמין",
+"text": "יש אצלנו תקלה באינטרנט והטכנאי בדרך. לא אצליח להתחבר לישיבה, ואשמח לקבל סיכום."
+},
+{
+"category": "עבודה",
+"style": "מוגזם",
+"text": "המחשב ביקש להתקין עדכון קטן. זה היה ביום שני. אנחנו כבר בשלושה אחוזים, והאווירה אופטימית."
+},
+{
+"category": "עבודה",
+"style": "מוגזם",
+"text": "הייתה לי ישיבה על הישיבה שתכין אותנו לישיבה, ולכן לא נשאר לי זמן לעבודה עצמה."
+},
+{
+"category": "עבודה",
+"style": "מוגזם",
+"text": "כתבתי את הדוח, אבל הוא יצא כל כך טוב שהוא קיבל הצעה מחברה אחרת."
+},
+{
+"category": "עבודה",
+"style": "מוגזם",
+"text": "מכונת הקפה מקולקלת. לפי נוהלי הבטיחות, אסור לי להפעיל מחשב, טלפון או שיקול דעת."
+},
+{
+"category": "עבודה",
+"style": "דרמטי",
+"text": "פתחתי את תיבת הדואר. ארבע מאות הודעות הביטו בי בחזרה. סגרתי אותה בעדינות, ויצאתי לנשום."
+},
+{
+"category": "עבודה",
+"style": "דרמטי",
+"text": "נתתי לאקסל הזה את השנים היפות שלי. הבוקר הוא נסגר ושאל אם לשמור שינויים. לחצתי לא."
+},
+{
+"category": "עבודה",
+"style": "דרמטי",
+"text": "אמרו לי שזה ייקח חמש דקות. חמש דקות! האמנתי בתמימות, ומאז עברו שלושה ימי עבודה."
+},
+{
+"category": "עבודה",
+"style": "דרמטי",
+"text": "אם לא אחזור מהישיבה הזאת, מסרו לצמח שעל השולחן שלי שתמיד האמנתי בו."
+},
+{
+"category": "לא הספקתי בעבודה",
+"style": "אמין",
+"text": "נכנסו היום כמה דברים דחופים שלא תכננתי, והמשימה נדחקה. היא ראשונה ברשימה שלי למחר."
+},
+{
+"category": "לא הספקתי בעבודה",
+"style": "אמין",
+"text": "חיכיתי לתשובה שבלעדיה אי אפשר להתקדם, והיא הגיעה רק בסוף היום. אסיים מחר בבוקר."
+},
+{
+"category": "לא הספקתי בעבודה",
+"style": "אמין",
+"text": "המערכת הייתה איטית היום ונפלה כמה פעמים. התקדמתי במה שאפשר, ואת השאר אשלים מחר."
+},
+{
+"category": "לא הספקתי בעבודה",
+"style": "אמין",
+"text": "זה לקח יותר זמן ממה שהערכתי. חלק גדול כבר מוכן, ואת הסוף אשלח מחר עד הצהריים."
+},
+{
+"category": "לא הספקתי בעבודה",
+"style": "מוגזם",
+"text": "הכנתי רשימת משימות מסודרת, עם צבעים, טבלאות ומדבקות. ואז נגמר יום העבודה."
+},
+{
+"category": "לא הספקתי בעבודה",
+"style": "מוגזם",
+"text": "סימנתי את המשימה כדחופה, ואז כדחופה מאוד, ואז כדחופה ביותר. לבצע אותה כבר לא נשאר זמן."
+},
+{
+"category": "לא הספקתי בעבודה",
+"style": "מוגזם",
+"text": "מישהו שאל אם יש לי דקה. זה היה בתשע בבוקר, והוא עדיין באמצע המשפט."
+},
+{
+"category": "לא הספקתי בעבודה",
+"style": "מוגזם",
+"text": "הייתי במרחק קליק אחד מסיום, אבל העכבר ביקש הפסקת צהריים, והוא מאוגד בוועד."
+},
+{
+"category": "לא הספקתי בעבודה",
+"style": "דרמטי",
+"text": "הבוקר היו לי שמונה שעות, תוכנית וקפה חם. עכשיו חמש, הקפה קר, והתוכנית לא מדברת איתי."
+},
+{
+"category": "לא הספקתי בעבודה",
+"style": "דרמטי",
+"text": "המשימה הייתה שם כל היום, בראש הרשימה, והביטה בי. לא היה לי אומץ להביט בה בחזרה."
+},
+{
+"category": "לא הספקתי בעבודה",
+"style": "דרמטי",
+"text": "נלחמתי עד הדקה האחרונה. ואז הגיע מייל שהתחיל במילים רק עוד משהו קטן, והכול נגמר."
+},
+{
+"category": "לא הספקתי בעבודה",
+"style": "דרמטי",
+"text": "אל תשאלו מה לא הספקתי. שאלו מה כן. בעצם, עדיף שגם את זה לא תשאלו."
+},
+{
+"category": "ניקיונות ומטלות",
+"style": "אמין",
+"text": "היה לי יום ארוך ואין לי כוח לזה עכשיו. אעשה את זה מחר בבוקר, על דעת עצמי ובלי תזכורות."
+},
+{
+"category": "ניקיונות ומטלות",
+"style": "אמין",
+"text": "הגב קצת תפוס לי היום, אז עדיף שלא אסחב דברים. אפשר שאקפל כביסה במקום?"
+},
+{
+"category": "ניקיונות ומטלות",
+"style": "אמין",
+"text": "נגמר חומר הניקוי, ואין טעם להתחיל בלעדיו. אקנה מחר ואסיים הכול."
+},
+{
+"category": "ניקיונות ומטלות",
+"style": "אמין",
+"text": "אני באמצע משהו שחייב להסתיים היום. אתפנה לכלים מיד אחר כך."
+},
+{
+"category": "ניקיונות ומטלות",
+"style": "מוגזם",
+"text": "לא שטפתי את הכלים כי הם באמצע השריה. לפי ההערכות, התהליך יושלם לקראת הקיץ."
+},
+{
+"category": "ניקיונות ומטלות",
+"style": "מוגזם",
+"text": "התחלתי לסדר את הארון ומצאתי בפנים ארון נוסף. ממתינים לארכאולוגים."
+},
+{
+"category": "ניקיונות ומטלות",
+"style": "מוגזם",
+"text": "האבק על המדפים כבר גר כאן יותר משלוש שנים. לפי דעתי מגיעות לו זכויות של דייר מוגן."
+},
+{
+"category": "ניקיונות ומטלות",
+"style": "מוגזם",
+"text": "ניסיתי לקפל סדין עם גומי. הצוות מנסה כרגע לחלץ אותי ממנו."
+},
+{
+"category": "ניקיונות ומטלות",
+"style": "דרמטי",
+"text": "הבטתי בערמת הכביסה. היא הביטה בי. שנינו ידענו שרק אחד מאיתנו יצא מהחדר הזה מקופל."
+},
+{
+"category": "ניקיונות ומטלות",
+"style": "דרמטי",
+"text": "שטפתי את הרצפה. היא הבריקה. ואז נכנסו הילדים מהחצר, ומאז שום דבר בי לא חזר להיות כשהיה."
+},
+{
+"category": "ניקיונות ומטלות",
+"style": "דרמטי",
+"text": "הוצאתי את הזבל אתמול. והנה הוא שוב כאן, מלא, כאילו כל מה שעשינו לא היה לו כלום."
+},
+{
+"category": "ניקיונות ומטלות",
+"style": "דרמטי",
+"text": "לכל גרב יש בת זוג, כך לימדו אותי. ואז פתחתי את המייבש, ומשהו באמונה שלי נסדק."
+},
+{
+"category": "לא עניתי לטלפון",
+"style": "אמין",
+"text": "סליחה, הטלפון היה על שקט וראיתי את השיחה רק עכשיו. הכול בסדר?"
+},
+{
+"category": "לא עניתי לטלפון",
+"style": "אמין",
+"text": "נגמרה לי הסוללה ורק עכשיו הגעתי למטען. מתי נוח לדבר?"
+},
+{
+"category": "לא עניתי לטלפון",
+"style": "אמין",
+"text": "הייתי באמצע נסיעה ולא יכולתי לענות. אני פה עכשיו."
+},
+{
+"category": "לא עניתי לטלפון",
+"style": "אמין",
+"text": "היו אצלי אורחים ולא היה נעים לענות. אתקשר עוד מעט."
+},
+{
+"category": "לא עניתי לטלפון",
+"style": "מוגזם",
+"text": "הטלפון נפל בין הכריות של הספה. בדרך אליו מצאתי שני שלטים, ארבעה שקלים וביסלי משנת 2019."
+},
+{
+"category": "לא עניתי לטלפון",
+"style": "מוגזם",
+"text": "חיפשתי את הטלפון שעה שלמה, עם הפנס של הטלפון."
+},
+{
+"category": "לא עניתי לטלפון",
+"style": "מוגזם",
+"text": "רציתי לענות, אבל הצלצול שלי כל כך יפה שחבל היה לקטוע אותו באמצע."
+},
+{
+"category": "לא עניתי לטלפון",
+"style": "מוגזם",
+"text": "הילדים לקחו את הטלפון לשתי דקות. מאז יש בו ארבעים משחקים, הוא מדבר סינית, ולי אין הרשאת כניסה."
+},
+{
+"category": "לא עניתי לטלפון",
+"style": "דרמטי",
+"text": "הטלפון צלצל. הושטתי יד. ובדיוק אז, במרחק נגיעה, הוא השתתק. מאז השקט הזה מלווה אותי."
+},
+{
+"category": "לא עניתי לטלפון",
+"style": "דרמטי",
+"text": "אחוז אחד. זה כל מה שנשאר לו. הוא היה יכול לבזבז אותו על השיחה שלנו, אבל בחר להראות לי פרסומת."
+},
+{
+"category": "לא עניתי לטלפון",
+"style": "דרמטי",
+"text": "ראיתי את השם על המסך, והלב שלי ענה מיד. רק האצבע, האצבע הבוגדנית, לחצה על הכפתור האדום."
+},
+{
+"category": "לא עניתי לטלפון",
+"style": "דרמטי",
+"text": "שלוש שיחות שלא נענו. שלוש! המספר הזה לא נותן לי מנוח, וכל בקשתי היא הזדמנות רביעית."
+}
+]</script>
+<script>{
+const $=i=>document.getElementById(i),bank=JSON.parse($('bank').textContent);
+const styles=['אמין','מוגזם','דרמטי'],cats=[...new Set(bank.map(e=>e.category))];
+const hues=['#ffd93b','#8fd3f4','#ffb3c7','#c9b6f5','#ffc27a','#a9e3dc','#f7a8a0','#dfe48a','#f3a6dc','#a8c4ff'];
+let st={};try{st=JSON.parse(localStorage.getItem('excuse'))||{}}catch{}
+let cat=cats.includes(st.cat)?st.cat:cats[0],sty=styles.includes(st.sty)?st.sty:styles[0];
+let now=null,past=[],bags={},timer;
+const btn=(host,name,fn,bg)=>{const b=document.createElement('button');b.textContent=name;b.dataset.v=name;if(bg)b.style.setProperty('--c',bg);b.onclick=()=>fn(name);host.append(b)};
+const draw=e=>{ // a shuffled pile per choice, so nothing repeats until all were shown
+  const k=cat+'|'+sty,all=bank.filter(e=>e.category===cat&&e.style===sty);
+  if(!bags[k]?.length){bags[k]=all.map(e=>[Math.random(),e]).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+    if(bags[k].length>1&&bags[k].at(-1)===now)bags[k].reverse()}
+  return bags[k].pop()};
+const show=e=>{now=e;cat=e.category;sty=e.style;
+  $('text').textContent=e.text;$('sheet').classList.toggle('long',e.text.length>120);$('sheet').scrollTop=0;
+  $('text').classList.remove('in');void $('text').offsetWidth;$('text').classList.add('in');
+  for(const [h,v] of [['cats',cat],['styles',sty]])for(const b of $(h).children)b.setAttribute('aria-pressed',b.dataset.v===v);
+  const s=styles.indexOf(sty),w=[70,225,165][s];$('app').dataset.s=s;$('nose').style.width=w+'px';$('nose').setAttribute('width',w);
+  $('leaf').style.cssText=`transform:translate(${118+w-34}px,200px);opacity:${s===1?1:0}`;
+  $('back').disabled=!past.length;clearTimeout(timer);$('copy').textContent='העתקה';
+  try{localStorage.setItem('excuse',JSON.stringify({cat,sty}))}catch{}};
+const next=()=>{const e=draw();if(!e)return;if(now)past.push(now);show(e)};
+const pick=a=>a[Math.random()*a.length|0];
+cats.forEach((c,i)=>btn($('cats'),c,v=>{cat=v;next()},hues[i%hues.length]));
+styles.forEach(s=>btn($('styles'),s,v=>{sty=v;next()}));
+$('more').onclick=next;
+$('back').onclick=()=>past.length&&show(past.pop());
+$('luck').onclick=()=>{cat=pick(cats.filter(c=>c!==cat));sty=pick(styles);next()};
+$('copy').onclick=async()=>{let ok=true;
+  try{await navigator.clipboard.writeText(now.text)}catch{
+    const r=document.createRange();r.selectNodeContents($('text'));const s=getSelection();s.removeAllRanges();s.addRange(r);
+    try{ok=document.execCommand('copy')}catch{ok=false}}
+  $('copy').textContent=ok?'הועתק':'מסומן, Ctrl+C';clearTimeout(timer);timer=setTimeout(()=>$('copy').textContent='העתקה',2200)};
+next();
+}</script></body></html>
