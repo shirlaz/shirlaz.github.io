@@ -25,7 +25,7 @@ button:focus-visible{outline:3px solid #1b2f8f;outline-offset:3px;box-shadow:0 0
 #styles button:hover{transform:translateY(-2px)}
 #styles [aria-pressed=true]{background:var(--pop);color:var(--dark);font-weight:800}
 #styles [aria-pressed=true]::after{content:"";position:absolute;top:calc(100% - 1px);left:50%;margin-left:-12px;border:12px solid transparent;border-bottom:0;border-top-color:var(--pop);z-index:2}
-#cats{grid-area:3/1;display:flex;flex-direction:column;gap:6px;padding-block:14px}
+#cats{grid-area:3/1;display:flex;flex-direction:column;gap:6px;padding-block:14px 50px}
 #cats button{text-align:start;min-height:46px;padding-block:5px;font-size:16px;border-radius:0 12px 12px 0;background:var(--c);margin-inline-start:18px;padding-inline:16px 12px;transition:margin .18s}
 #cats button:hover{margin-inline-start:9px}
 #cats [aria-pressed=true]{margin-inline-start:0;background:var(--paper);font-weight:700}
@@ -46,6 +46,7 @@ button:disabled{opacity:.45;cursor:default}
 .s0,.s1,.s2{opacity:0;transition:opacity .3s}[data-s="0"] .s0,[data-s="1"] .s1,[data-s="2"] .s2{opacity:1}[data-s="0"] #pupils{opacity:0}
 #pupils{transition:transform .45s .1s cubic-bezier(.3,1.5,.5,1)}
 [data-s="1"] #pupils{transform:translate(2px,3px)}
+@media(max-height:760px) and (min-width:861px){#cats{gap:4px;padding-top:8px}#cats button{min-height:40px;padding-block:3px;font-size:15px}#styles button{min-height:52px}}
 @media(max-width:860px){
 #app{grid-template:none/minmax(0,1fr)}#cats,#styles,main,#face{grid-area:auto}
 #cats{flex-direction:row;flex-wrap:wrap;padding:0}
