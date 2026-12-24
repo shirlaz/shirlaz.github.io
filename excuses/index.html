@@ -47,7 +47,7 @@ button:disabled{opacity:.45;cursor:default}
 .boy{transition:opacity .3s}[data-s="2"] .boy{opacity:0}#who{transition:transform .45s ease-out}[data-s="2"] #who{transform:translateX(52px)}
 #pupils{transition:transform .45s .1s cubic-bezier(.3,1.5,.5,1)}
 [data-s="1"] #pupils{transform:translate(2px,3px)}
-@media(max-height:760px) and (min-width:861px){#cats{gap:4px;padding-top:8px}#cats button{min-height:40px;padding-block:3px;font-size:15px}#styles button{min-height:52px}}
+@media(max-height:830px) and (min-width:861px){#cats{gap:4px;padding-top:8px}#cats button{min-height:40px;padding-block:3px;font-size:15px}#styles button{min-height:52px}}
 @media(max-width:860px){
 #app{grid-template:none/minmax(0,1fr)}#cats,#styles,main,#face{grid-area:auto}
 #cats{flex-direction:row;flex-wrap:wrap;padding:0}
@@ -382,6 +382,81 @@ main{margin-bottom:0;max-height:none;min-height:380px}#sheet{padding-bottom:.4em
 "category": "עייפות בחברותא בבוקר",
 "style": "דרמטי",
 "text": "הגמרא פתוחה. העיניים, פחות. אם אירדם באמצע הסוגיה, תעיר אותי רק כשיגיע התירוץ."
+},
+{
+"category": "איחרתי לסיידר ג׳",
+"style": "אמין",
+"text": "ההשכבה של הילדים התארכה היום. אני יוצא עכשיו, תתחיל בינתיים להציץ בתוספות."
+},
+{
+"category": "איחרתי לסיידר ג׳",
+"style": "אמין",
+"text": "מעריב התחיל מאוחר ממה שחשבתי. עוד חמש דקות אני אצלך."
+},
+{
+"category": "איחרתי לסיידר ג׳",
+"style": "אמין",
+"text": "נשכבתי לעשר דקות אחרי ארוחת הערב, וקמתי אחרי שעה. סליחה, אני כבר בדרך."
+},
+{
+"category": "איחרתי לסיידר ג׳",
+"style": "אמין",
+"text": "היו צריכים אותי בבית, ולא היה שייך לצאת באמצע. נשלים את הזמן בסוף."
+},
+{
+"category": "איחרתי לסיידר ג׳",
+"style": "אמין",
+"text": "פגשתי בדרך מישהו שלא ראיתי שנים, ולא היה נעים לקטוע אותו. אני נכנס עוד רגע."
+},
+{
+"category": "איחרתי לסיידר ג׳",
+"style": "מוגזם",
+"text": "לא איחרתי לסיידר ג׳. וואעלאעק, הקדמתי לסיידר א׳ של מחר."
+},
+{
+"category": "איחרתי לסיידר ג׳",
+"style": "מוגזם",
+"text": "הסטנדר שלי יצא לפניי. וואעלאעק, הוא כבר באמצע הסוגיה, ואני עוד מחפש נעליים."
+},
+{
+"category": "איחרתי לסיידר ג׳",
+"style": "מוגזם",
+"text": "וואעלאעק, הקטן ביקש סיפור אחד לפני השינה. אנחנו בפרק ארבעים, והגיבור עוד לא נולד."
+},
+{
+"category": "איחרתי לסיידר ג׳",
+"style": "מוגזם",
+"text": "נכנסתי לרגע לחדר קפה. וואעלאעק, יצאתי עם שני שידוכים, דירה בבית שמש וחצי כוס תה."
+},
+{
+"category": "איחרתי לסיידר ג׳",
+"style": "מוגזם",
+"text": "מישהו עצר אותי לשאלה קטנה. וואעלאעק, עכשיו אני הסנדק של הבן שלו."
+},
+{
+"category": "איחרתי לסיידר ג׳",
+"style": "דרמטי",
+"text": "רגל אחת כבר הייתה בחוץ. ואז נשמע מהמטבח: רק תוציא את הזבל. שלוש שקיות, אחי. שלוש."
+},
+{
+"category": "איחרתי לסיידר ג׳",
+"style": "דרמטי",
+"text": "נכנסתי לארוחת הערב בן אדם, ויצאתי ממנה שניצל. ושניצל, כידוע, לא ממהר לשום מקום."
+},
+{
+"category": "איחרתי לסיידר ג׳",
+"style": "דרמטי",
+"text": "הספה אמרה לי: שב רגע. ידעתי שהיא משקרת, וישבתי. כשקמתי, כבר היו כוכבים."
+},
+{
+"category": "איחרתי לסיידר ג׳",
+"style": "דרמטי",
+"text": "ראיתי אותך מהחלון, מתווכח לבד עם הקיר. לא היה לי לב להיכנס. הקיר היה קרוב לנצח."
+},
+{
+"category": "איחרתי לסיידר ג׳",
+"style": "דרמטי",
+"text": "אל תגיד לי כמה זמן חיכית. אני רואה את זה על התה שלך."
 },
 {
 "category": "חתונות ואירועים משפחתיים",
@@ -882,7 +957,7 @@ main{margin-bottom:0;max-height:none;min-height:380px}#sheet{padding-bottom:.4em
 <script>{
 const $=i=>document.getElementById(i),bank=JSON.parse($('bank').textContent);
 const styles=['אמין','מוגזם','דרמטי'],cats=[...new Set(bank.map(e=>e.category))];
-const hues=['#ffd93b','#8fd3f4','#ffb3c7','#c9b6f5','#ffc27a','#a9e3dc','#f7a8a0','#dfe48a','#f3a6dc','#a8c4ff'];
+const hues=['#ffd93b','#8fd3f4','#ffb3c7','#c9b6f5','#ffc27a','#a9e3dc','#f7a8a0','#dfe48a','#f3a6dc','#a8c4ff','#b5e3a1','#e9c6a0'];
 let st={};try{st=JSON.parse(localStorage.getItem('excuse'))||{}}catch{}
 let cat=cats.includes(st.cat)?st.cat:cats[0],sty=styles.includes(st.sty)?st.sty:styles[0];
 let now=null,past=[],bags={},timer;
