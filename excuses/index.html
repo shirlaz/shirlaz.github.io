@@ -15,19 +15,21 @@
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}
 body{margin:0;background:var(--bg);color:var(--on);font:17px/1.5 Rubik,Arial,sans-serif;overflow-x:clip}
-#app{min-height:100%;padding:clamp(16px,3vh,36px) max(3vw,16px) 0;display:grid;grid-template:auto minmax(0,1fr)/214px minmax(0,1fr) clamp(230px,25vw,370px);gap:clamp(12px,2.5vh,26px) 0}
+#app{min-height:100%;padding:clamp(16px,3vh,36px) max(3vw,16px) 0;display:grid;grid-template:auto auto minmax(0,1fr)/214px minmax(0,1fr) clamp(230px,25vw,370px);gap:clamp(10px,2vh,20px) 0}
 header{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px 28px;align-items:center;justify-content:space-between}
 h1{margin:0;font-size:clamp(32px,3.6vw,50px);font-weight:800;line-height:1.05}
 button{font:500 17px/1.2 Rubik,Arial,sans-serif;color:var(--dark);border:0;cursor:pointer;min-height:46px;padding:10px 20px;border-radius:10px}
 button:focus-visible{outline:3px solid #1b2f8f;outline-offset:3px;box-shadow:0 0 0 3px #fff}
-#styles{display:flex;gap:4px;background:var(--shade);padding:5px;border-radius:14px}
-#styles button{background:none;color:var(--on)}
-#styles [aria-pressed=true]{background:var(--paper);color:var(--dark)}
-#cats{display:flex;flex-direction:column;gap:6px;padding-block:14px}
+#styles{grid-area:2/2;display:flex;gap:12px}
+#styles button{flex:1;min-height:60px;font-size:clamp(20px,1.9vw,26px);font-weight:700;border-radius:14px;background:var(--paper);color:var(--dark);position:relative;transition:transform .18s}
+#styles button:hover{transform:translateY(-2px)}
+#styles [aria-pressed=true]{background:var(--pop);color:var(--dark);font-weight:800}
+#styles [aria-pressed=true]::after{content:"";position:absolute;top:calc(100% - 1px);left:50%;margin-left:-12px;border:12px solid transparent;border-bottom:0;border-top-color:var(--pop);z-index:2}
+#cats{grid-area:3/1;display:flex;flex-direction:column;gap:6px;padding-block:14px}
 #cats button{text-align:start;min-height:46px;padding-block:5px;font-size:16px;border-radius:0 12px 12px 0;background:var(--c);margin-inline-start:18px;padding-inline:16px 12px;transition:margin .18s}
 #cats button:hover{margin-inline-start:9px}
 #cats [aria-pressed=true]{margin-inline-start:0;background:var(--paper);font-weight:700}
-main{background:var(--paper);color:var(--ink);border-radius:14px;display:flex;flex-direction:column;box-shadow:-10px 10px 0 var(--shade);min-height:430px;max-height:680px;margin-bottom:36px;position:relative;z-index:1}
+main{grid-area:3/2;background:var(--paper);color:var(--ink);border-radius:14px;display:flex;flex-direction:column;box-shadow:-10px 10px 0 var(--shade);min-height:430px;max-height:680px;margin-bottom:36px;position:relative;z-index:1}
 #sheet{flex:1;display:flex;align-items:flex-start;font:var(--fs)/1.6 "Gveret Levin","Rubik",cursive;padding:1.6em clamp(50px,6vw,90px) 0 clamp(20px,3vw,48px);background:linear-gradient(#ee7d86,#ee7d86) calc(100% - clamp(34px,4.4vw,66px)) 0/2px 100% no-repeat,repeating-linear-gradient(#0000 0 calc(1.6em - 2px),var(--line) calc(1.6em - 2px) 1.6em);border-radius:14px 14px 0 0;overflow:auto;--fs:clamp(30px,3.3vw,48px)}
 #sheet.long{--fs:clamp(25px,2.5vw,36px)}
 #text{margin:0;max-width:26em;overflow-wrap:break-word;position:relative;top:.16em}
@@ -38,42 +40,46 @@ main{background:var(--paper);color:var(--ink);border-radius:14px;display:flex;fl
 #copy{background:var(--pop);font-weight:700;min-width:130px}
 #back,#luck{background:#e9e4d6}
 button:disabled{opacity:.45;cursor:default}
-#face{align-self:end;display:block;width:calc(100% + max(3vw,16px));margin-left:calc(-1*max(3vw,16px));direction:ltr}
+#face{grid-area:2/3/4/4;align-self:end;display:block;width:calc(100% + max(3vw,16px));margin-left:calc(-1*max(3vw,16px));direction:ltr}
 #nose{transition:width .55s cubic-bezier(.3,1.5,.5,1)}
 #leaf{transition:transform .55s cubic-bezier(.3,1.5,.5,1),opacity .2s}
-#tears,#worry,#sly,#lids,#grin{opacity:0;transition:opacity .3s}
+.s0,.s1,.s2{opacity:0;transition:opacity .3s}[data-s="0"] .s0,[data-s="1"] .s1,[data-s="2"] .s2{opacity:1}[data-s="0"] #pupils{opacity:0}
 #pupils{transition:transform .45s .1s cubic-bezier(.3,1.5,.5,1)}
-[data-s="1"] #sly,[data-s="1"] #lids,[data-s="1"] #grin{opacity:1}[data-s="1"] #smirk,[data-s="1"] #cool{opacity:0}[data-s="1"] #pupils{transform:translate(2px,3px)}
-[data-s="2"] #tears,[data-s="2"] #worry{opacity:1}[data-s="2"] #smirk,[data-s="2"] #cool{opacity:0}
+[data-s="1"] #pupils{transform:translate(2px,3px)}
 @media(max-width:860px){
-#app{grid-template:auto auto auto auto/minmax(0,1fr)}
+#app{grid-template:none/minmax(0,1fr)}#cats,#styles,main,#face{grid-area:auto}
 #cats{flex-direction:row;flex-wrap:wrap;padding:0}
 #cats button{margin:0!important;border-radius:10px;min-height:44px;padding:8px 14px;font-size:16px}
 main{margin-bottom:0;max-height:none;min-height:380px}
-#styles{width:100%}#styles button{flex:1;padding-inline:8px}
+#styles{gap:8px}#styles button{padding-inline:6px;min-height:54px}
 #face{width:240px;justify-self:end;margin-top:8px}}
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style></head><body>
 <div id="app">
-<header><h1>מחולל התירוצים</h1><div id="styles" role="group" aria-label="סגנון התירוץ"></div></header>
+<header><h1>מחולל התירוצים</h1></header>
 <nav id="cats" aria-label="מצב"></nav>
+<div id="styles" role="group" aria-label="סגנון התירוץ"></div>
 <main><div id="sheet"><p id="text" aria-live="polite"></p></div>
 <div id="acts"><button id="more">עוד תירוץ</button><button id="copy">העתקה</button><button id="back">הקודם</button><button id="luck">מצב אקראי</button></div></main>
-<svg id="face" viewBox="0 0 370 430" aria-hidden="true">
-<path d="M0 430V352Q90 340 150 372Q190 394 196 430Z" fill="#1b2f8f"/><path d="M0 352Q60 344 104 354L92 392Q40 398 0 388Z" fill="#fff"/>
+<svg id="face" viewBox="0 -62 370 522" aria-hidden="true">
+<path d="M0 460V352Q90 340 150 372Q190 394 198 460Z" fill="#1b2f8f"/><path d="M0 352Q60 344 104 354L92 392Q40 398 0 388Z" fill="#fff"/>
 <path d="M20 300H112V362Q66 390 20 362Z" fill="#e79a63"/>
 <path d="M0 70Q60 34 118 62Q172 90 176 170Q180 250 158 296Q134 340 70 338Q30 336 0 318Z" fill="#ffc48c"/>
 <path d="M0 318V250Q40 316 158 296Q134 340 70 338Q30 336 0 318Z" fill="#f0a870"/>
 <path d="M0 150V28Q52 -6 116 22Q176 50 172 118Q140 84 92 92Q44 98 34 150Q30 176 0 178Z" fill="var(--hair)"/><path d="M20 40Q70 14 122 42" stroke="#a35a5c" stroke-width="8" fill="none" stroke-linecap="round"/>
 <path d="M0 180Q26 168 30 200Q32 232 0 236Z" fill="#f0a870"/>
 <ellipse cx="88" cy="168" rx="21" ry="24" fill="#fff"/><ellipse cx="146" cy="168" rx="17" ry="24" fill="#fff"/><g id="pupils"><circle cx="98" cy="171" r="10" fill="#2a0d08"/><circle cx="153" cy="171" r="9" fill="#2a0d08"/><circle cx="101" cy="167" r="3" fill="#fff"/><circle cx="156" cy="167" r="3" fill="#fff"/></g>
-<g id="lids"><clipPath id="eyes"><ellipse cx="88" cy="168" rx="22" ry="25"/><ellipse cx="146" cy="168" rx="18" ry="25"/></clipPath><g clip-path="url(#eyes)"><path d="M60 138H116V172L60 160Z" fill="#f0a870"/><path d="M124 138H170V156L124 161Z" fill="#f0a870"/><path d="M60 200V187Q88 179 116 187V200ZM124 200V187Q146 179 170 187V200Z" fill="#f0a870"/></g><path d="M66 161.3L109 170.5M128 160.500L163 156.700" stroke="#4a1d2f" stroke-width="5" stroke-linecap="round"/></g>
-<g stroke="#4a1d2f" stroke-width="9" stroke-linecap="round" fill="none"><g id="cool"><path d="M66 134Q86 122 108 134"/><path d="M134 122Q148 112 162 122"/></g><g id="sly"><path d="M62 134Q86 134 112 150"/><path d="M130 128Q144 104 163 119"/></g><g id="worry"><path d="M64 138Q82 132 104 116"/><path d="M134 114Q150 126 166 134"/></g></g>
-<path id="smirk" d="M82 272Q122 296 152 262" stroke="#8c2f2a" stroke-width="8" fill="none" stroke-linecap="round"/>
-<path id="grin" d="M78 270Q124 298 158 250M150 247Q156 246 162 252" stroke="#8c2f2a" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
-<g id="tears"><path d="M92 288Q120 250 148 284Q120 298 92 288Z" fill="#8c2f2a"/><path d="M80 196Q64 224 80 232Q96 224 80 196Z" fill="#58c4f2"/><path d="M62 240Q50 262 62 268Q74 262 62 240Z" fill="#58c4f2"/></g>
+<g class="s0"><circle cx="95" cy="165" r="14" fill="#2a0d08"/><circle cx="150" cy="165" r="12.5" fill="#2a0d08"/><circle cx="100" cy="159" r="5.5" fill="#fff"/><circle cx="154" cy="159" r="5" fill="#fff"/><circle cx="90" cy="171" r="2.5" fill="#fff"/><circle cx="146" cy="171" r="2.5" fill="#fff"/><ellipse cx="62" cy="222" rx="20" ry="12" fill="#ff8f7d" opacity=".65"/><ellipse cx="158" cy="250" rx="11" ry="8" fill="#ff8f7d" opacity=".65"/></g>
+<g id="lids" class="s1"><clipPath id="eyes"><ellipse cx="88" cy="168" rx="22" ry="25"/><ellipse cx="146" cy="168" rx="18" ry="25"/></clipPath><g clip-path="url(#eyes)"><path d="M60 138H116V172L60 160Z" fill="#f0a870"/><path d="M124 138H170V156L124 161Z" fill="#f0a870"/><path d="M60 200V187Q88 179 116 187V200ZM124 200V187Q146 179 170 187V200Z" fill="#f0a870"/></g><path d="M66 161.3L109 170.5M128 160.500L163 156.700" stroke="#4a1d2f" stroke-width="5" stroke-linecap="round"/></g>
+<g stroke="#4a1d2f" stroke-width="9" stroke-linecap="round" fill="none"><g class="s0"><path d="M66 130Q84 114 106 125"/><path d="M134 122Q148 112 163 126"/></g><g class="s1"><path d="M62 134Q86 134 112 150"/><path d="M130 128Q144 104 163 119"/></g><g class="s2"><path d="M64 138Q82 132 104 116"/><path d="M134 114Q150 126 166 134"/></g></g>
+<path class="s0" d="M92 272Q120 298 144 268" stroke="#8c2f2a" stroke-width="8" fill="none" stroke-linecap="round"/>
+<path class="s1" d="M78 270Q124 298 158 250M150 247Q156 246 162 252" stroke="#8c2f2a" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+<g class="s2"><path d="M92 288Q120 250 148 284Q120 298 92 288Z" fill="#8c2f2a"/><path d="M80 196Q64 224 80 232Q96 224 80 196Z" fill="#58c4f2"/><path d="M62 240Q50 262 62 268Q74 262 62 240Z" fill="#58c4f2"/></g>
 <rect id="nose" x="118" y="196" width="60" height="40" rx="20" fill="#ff9d6b"/>
 <path d="M136 204H166" stroke="#ffd0ae" stroke-width="6" stroke-linecap="round"/>
+<g class="s0"><path d="M10 72Q-2 -44 74 -50Q148 -52 158 62Z" fill="#ffe08a"/><path d="M34 40Q34 -18 70 -34M62 36Q64 -16 84 -36M118 34Q116 -12 104 -34" stroke="#eebf55" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M4 36Q80 8 156 28L160 66L4 78Z" fill="#fff"/><path d="M4 48Q80 20 157 40L158 52Q80 32 4 60Z" fill="#58c4f2"/><path d="M-30 76Q80 30 196 62Q224 72 214 88Q206 98 178 94Q86 74 -30 118Z" fill="#ffe08a"/><path d="M-30 118Q86 74 178 94Q206 98 214 88Q212 108 182 104Q88 86 -30 130Z" fill="#e3ac45"/><g transform="translate(122 44)"><g fill="#fff" stroke="#e8c9d2" stroke-width="1.5"><circle cy="-12" r="8"/><circle cx="11" cy="-4" r="8"/><circle cx="7" cy="9" r="8"/><circle cx="-7" cy="9" r="8"/><circle cx="-11" cy="-4" r="8"/></g><circle r="7" fill="#ffb21f"/></g></g>
+<g class="s1"><path d="M-8 74Q-6 -34 74 -38Q152 -38 170 92Q90 28 -8 74Z" fill="#fff"/><path d="M-8 74Q90 28 170 92L169 82Q90 16 -8 62Z" fill="#1b2f8f"/><path d="M58 -37Q74 -52 90 -36Z" fill="#1b2f8f"/><path id="rim" d="M0 47Q86 8 158 60" fill="none"/><text font-family="Rubik,Arial,sans-serif" font-size="16" font-weight="800" fill="#1b2f8f" text-anchor="middle"><textPath href="#rim" startOffset="50%">נ נח נחמ נחמן מאומן</textPath></text>
+<path d="M12 350Q34 396 76 402Q108 396 118 354" stroke="#8a5a00" stroke-width="8" fill="none"/><path d="M12 350Q34 396 76 402Q108 396 118 354" stroke="#ffd93b" stroke-width="5" fill="none" stroke-dasharray="7 2.5"/><circle cx="76" cy="405" r="5" fill="none" stroke="#ffd93b" stroke-width="3"/><text x="76" y="446" font-family="Rubik,Arial,sans-serif" font-size="46" font-weight="800" text-anchor="middle" fill="#ffd93b" stroke="#8a5a00" stroke-width="4" paint-order="stroke">חי</text></g>
 <g id="leaf"><path d="M0 0Q2 -16 12 -24" stroke="#5c3a1c" stroke-width="5" fill="none"/><path d="M12 -24Q10 -52 42 -56Q42 -26 12 -24Z" fill="#4da352"/></g>
 </svg></div>
 <script type="application/json" id="bank">[
