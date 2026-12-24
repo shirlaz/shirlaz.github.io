@@ -41,7 +41,9 @@ button:disabled{opacity:.45;cursor:default}
 #face{align-self:end;display:block;width:calc(100% + max(3vw,16px));margin-left:calc(-1*max(3vw,16px));direction:ltr}
 #nose{transition:width .55s cubic-bezier(.3,1.5,.5,1)}
 #leaf{transition:transform .55s cubic-bezier(.3,1.5,.5,1),opacity .2s}
-#tears,#worry{opacity:0;transition:opacity .3s}
+#tears,#worry,#sly,#lids,#grin{opacity:0;transition:opacity .3s}
+#pupils{transition:transform .45s .1s cubic-bezier(.3,1.5,.5,1)}
+[data-s="1"] #sly,[data-s="1"] #lids,[data-s="1"] #grin{opacity:1}[data-s="1"] #smirk,[data-s="1"] #cool{opacity:0}[data-s="1"] #pupils{transform:translate(2px,3px)}
 [data-s="2"] #tears,[data-s="2"] #worry{opacity:1}[data-s="2"] #smirk,[data-s="2"] #cool{opacity:0}
 @media(max-width:860px){
 #app{grid-template:auto auto auto auto/minmax(0,1fr)}
@@ -64,9 +66,11 @@ main{margin-bottom:0;max-height:none;min-height:380px}
 <path d="M0 318V250Q40 316 158 296Q134 340 70 338Q30 336 0 318Z" fill="#f0a870"/>
 <path d="M0 150V28Q52 -6 116 22Q176 50 172 118Q140 84 92 92Q44 98 34 150Q30 176 0 178Z" fill="var(--hair)"/><path d="M20 40Q70 14 122 42" stroke="#a35a5c" stroke-width="8" fill="none" stroke-linecap="round"/>
 <path d="M0 180Q26 168 30 200Q32 232 0 236Z" fill="#f0a870"/>
-<ellipse cx="88" cy="168" rx="21" ry="24" fill="#fff"/><ellipse cx="146" cy="168" rx="17" ry="24" fill="#fff"/><circle cx="98" cy="171" r="10" fill="#2a0d08"/><circle cx="153" cy="171" r="9" fill="#2a0d08"/><circle cx="101" cy="167" r="3" fill="#fff"/><circle cx="156" cy="167" r="3" fill="#fff"/>
-<g stroke="#4a1d2f" stroke-width="9" stroke-linecap="round" fill="none"><g id="cool"><path d="M66 134Q86 122 108 134"/><path d="M134 122Q148 112 162 122"/></g><g id="worry"><path d="M64 138Q82 132 104 116"/><path d="M134 114Q150 126 166 134"/></g></g>
+<ellipse cx="88" cy="168" rx="21" ry="24" fill="#fff"/><ellipse cx="146" cy="168" rx="17" ry="24" fill="#fff"/><g id="pupils"><circle cx="98" cy="171" r="10" fill="#2a0d08"/><circle cx="153" cy="171" r="9" fill="#2a0d08"/><circle cx="101" cy="167" r="3" fill="#fff"/><circle cx="156" cy="167" r="3" fill="#fff"/></g>
+<g id="lids"><clipPath id="eyes"><ellipse cx="88" cy="168" rx="22" ry="25"/><ellipse cx="146" cy="168" rx="18" ry="25"/></clipPath><g clip-path="url(#eyes)"><path d="M60 138H116V172L60 160Z" fill="#f0a870"/><path d="M124 138H170V156L124 161Z" fill="#f0a870"/><path d="M60 200V187Q88 179 116 187V200ZM124 200V187Q146 179 170 187V200Z" fill="#f0a870"/></g><path d="M66 161.3L109 170.5M128 160.500L163 156.700" stroke="#4a1d2f" stroke-width="5" stroke-linecap="round"/></g>
+<g stroke="#4a1d2f" stroke-width="9" stroke-linecap="round" fill="none"><g id="cool"><path d="M66 134Q86 122 108 134"/><path d="M134 122Q148 112 162 122"/></g><g id="sly"><path d="M62 134Q86 134 112 150"/><path d="M130 128Q144 104 163 119"/></g><g id="worry"><path d="M64 138Q82 132 104 116"/><path d="M134 114Q150 126 166 134"/></g></g>
 <path id="smirk" d="M82 272Q122 296 152 262" stroke="#8c2f2a" stroke-width="8" fill="none" stroke-linecap="round"/>
+<path id="grin" d="M78 270Q124 298 158 250M150 247Q156 246 162 252" stroke="#8c2f2a" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <g id="tears"><path d="M92 288Q120 250 148 284Q120 298 92 288Z" fill="#8c2f2a"/><path d="M80 196Q64 224 80 232Q96 224 80 196Z" fill="#58c4f2"/><path d="M62 240Q50 262 62 268Q74 262 62 240Z" fill="#58c4f2"/></g>
 <rect id="nose" x="118" y="196" width="60" height="40" rx="20" fill="#ff9d6b"/>
 <path d="M136 204H166" stroke="#ffd0ae" stroke-width="6" stroke-linecap="round"/>
