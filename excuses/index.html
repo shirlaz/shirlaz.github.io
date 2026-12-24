@@ -44,6 +44,7 @@ button:disabled{opacity:.45;cursor:default}
 #nose{transition:width .55s cubic-bezier(.3,1.5,.5,1)}
 #leaf{transition:transform .55s cubic-bezier(.3,1.5,.5,1),opacity .2s}
 .s0,.s1,.s2{opacity:0;transition:opacity .3s}[data-s="0"] .s0,[data-s="1"] .s1,[data-s="2"] .s2{opacity:1}[data-s="0"] #pupils{opacity:0}
+.boy{transition:opacity .3s}[data-s="2"] .boy{opacity:0}#who{transition:transform .45s ease-out}[data-s="2"] #who{transform:translateX(52px)}
 #pupils{transition:transform .45s .1s cubic-bezier(.3,1.5,.5,1)}
 [data-s="1"] #pupils{transform:translate(2px,3px)}
 @media(max-height:760px) and (min-width:861px){#cats{gap:4px;padding-top:8px}#cats button{min-height:40px;padding-block:3px;font-size:15px}#styles button{min-height:52px}}
@@ -63,11 +64,12 @@ main{margin-bottom:0;max-height:none;min-height:380px}
 <main><div id="sheet"><p id="text" aria-live="polite"></p></div>
 <div id="acts"><button id="more">עוד תירוץ</button><button id="copy">העתקה</button><button id="back">הקודם</button><button id="luck">מצב אקראי</button></div></main>
 <svg id="face" viewBox="0 -62 370 522" aria-hidden="true">
-<path d="M0 460V352Q90 340 150 372Q190 394 198 460Z" fill="#1b2f8f"/><path d="M0 352Q60 344 104 354L92 392Q40 398 0 388Z" fill="#fff"/>
+<g id="who"><g class="s2"><path d="M24 -8Q-60 0 -60 120V262Q-20 290 20 262Z" fill="var(--hair)"/><path d="M160 74Q206 40 236 92Q256 134 232 184Q222 160 204 150Q176 130 160 74Z" fill="var(--hair)"/><path d="M190 88Q222 100 230 146" stroke="#a35a5c" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M-60 460V366Q0 344 60 346Q120 348 156 374Q192 398 200 460Z" fill="#7a3fc0"/><path d="M8 350Q-6 372 10 392Q46 404 66 376Q90 402 122 386Q132 368 114 350Z" fill="#fff"/></g>
+<g class="boy"><path d="M0 460V352Q90 340 150 372Q190 394 198 460Z" fill="#1b2f8f"/><path d="M0 352Q60 344 104 354L92 392Q40 398 0 388Z" fill="#fff"/></g>
 <path d="M20 300H112V362Q66 390 20 362Z" fill="#e79a63"/>
 <path d="M0 70Q60 34 118 62Q172 90 176 170Q180 250 158 296Q134 340 70 338Q30 336 0 318Z" fill="#ffc48c"/>
 <path d="M0 318V250Q40 316 158 296Q134 340 70 338Q30 336 0 318Z" fill="#f0a870"/>
-<path d="M0 150V28Q52 -6 116 22Q176 50 172 118Q140 84 92 92Q44 98 34 150Q30 176 0 178Z" fill="var(--hair)"/><path d="M20 40Q70 14 122 42" stroke="#a35a5c" stroke-width="8" fill="none" stroke-linecap="round"/>
+<g class="boy"><path d="M0 150V28Q52 -6 116 22Q176 50 172 118Q140 84 92 92Q44 98 34 150Q30 176 0 178Z" fill="var(--hair)"/><path d="M20 40Q70 14 122 42" stroke="#a35a5c" stroke-width="8" fill="none" stroke-linecap="round"/></g><g class="s2"><path d="M-60 210V70Q-30 -16 60 -16Q156 -14 176 122Q150 108 130 74Q96 122 36 130Q34 160 26 182Q0 180 -60 210Z" fill="var(--hair)"/><path d="M0 34Q50 -4 112 22" stroke="#a35a5c" stroke-width="8" fill="none" stroke-linecap="round"/></g>
 <path d="M0 180Q26 168 30 200Q32 232 0 236Z" fill="#f0a870"/>
 <ellipse cx="88" cy="168" rx="21" ry="24" fill="#fff"/><ellipse cx="146" cy="168" rx="17" ry="24" fill="#fff"/><g id="pupils"><circle cx="98" cy="171" r="10" fill="#2a0d08"/><circle cx="153" cy="171" r="9" fill="#2a0d08"/><circle cx="101" cy="167" r="3" fill="#fff"/><circle cx="156" cy="167" r="3" fill="#fff"/></g>
 <g class="s0"><circle cx="95" cy="165" r="14" fill="#2a0d08"/><circle cx="150" cy="165" r="12.5" fill="#2a0d08"/><circle cx="100" cy="159" r="5.5" fill="#fff"/><circle cx="154" cy="159" r="5" fill="#fff"/><circle cx="90" cy="171" r="2.5" fill="#fff"/><circle cx="146" cy="171" r="2.5" fill="#fff"/><ellipse cx="62" cy="222" rx="20" ry="12" fill="#ff8f7d" opacity=".65"/><ellipse cx="158" cy="250" rx="11" ry="8" fill="#ff8f7d" opacity=".65"/></g>
@@ -76,12 +78,14 @@ main{margin-bottom:0;max-height:none;min-height:380px}
 <path class="s0" d="M92 272Q120 298 144 268" stroke="#8c2f2a" stroke-width="8" fill="none" stroke-linecap="round"/>
 <path class="s1" d="M78 270Q124 298 158 250M150 247Q156 246 162 252" stroke="#8c2f2a" stroke-width="8" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
 <g class="s2"><path d="M92 288Q120 250 148 284Q120 298 92 288Z" fill="#8c2f2a"/><path d="M80 196Q64 224 80 232Q96 224 80 196Z" fill="#58c4f2"/><path d="M62 240Q50 262 62 268Q74 262 62 240Z" fill="#58c4f2"/></g>
+<g class="s2"><path d="M68 164L55 160M71 155L59 148M160 152L171 145M163 160L175 156" stroke="#4a1d2f" stroke-width="5" stroke-linecap="round"/></g>
 <rect id="nose" x="118" y="196" width="60" height="40" rx="20" fill="#ff9d6b"/>
 <path d="M136 204H166" stroke="#ffd0ae" stroke-width="6" stroke-linecap="round"/>
 <g class="s0"><path d="M10 72Q-2 -44 74 -50Q148 -52 158 62Z" fill="#ffe08a"/><path d="M34 40Q34 -18 70 -34M62 36Q64 -16 84 -36M118 34Q116 -12 104 -34" stroke="#eebf55" stroke-width="4" fill="none" stroke-linecap="round"/><path d="M4 36Q80 8 156 28L160 66L4 78Z" fill="#fff"/><path d="M4 48Q80 20 157 40L158 52Q80 32 4 60Z" fill="#58c4f2"/><path d="M-30 76Q80 30 196 62Q224 72 214 88Q206 98 178 94Q86 74 -30 118Z" fill="#ffe08a"/><path d="M-30 118Q86 74 178 94Q206 98 214 88Q212 108 182 104Q88 86 -30 130Z" fill="#e3ac45"/><g transform="translate(122 44)"><g fill="#fff" stroke="#e8c9d2" stroke-width="1.5"><circle cy="-12" r="8"/><circle cx="11" cy="-4" r="8"/><circle cx="7" cy="9" r="8"/><circle cx="-7" cy="9" r="8"/><circle cx="-11" cy="-4" r="8"/></g><circle r="7" fill="#ffb21f"/></g></g>
 <g class="s1"><path d="M-8 74Q-6 -34 74 -38Q152 -38 170 92Q90 28 -8 74Z" fill="#fff"/><path d="M-8 74Q90 28 170 92L169 82Q90 16 -8 62Z" fill="#1b2f8f"/><path d="M58 -37Q74 -52 90 -36Z" fill="#1b2f8f"/><path id="rim" d="M0 47Q86 8 158 60" fill="none"/><text font-family="Rubik,Arial,sans-serif" font-size="16" font-weight="800" fill="#1b2f8f" text-anchor="middle"><textPath href="#rim" startOffset="50%">נ נח נחמ נחמן מאומן</textPath></text>
 <path d="M12 350Q34 396 76 402Q108 396 118 354" stroke="#8a5a00" stroke-width="8" fill="none"/><path d="M12 350Q34 396 76 402Q108 396 118 354" stroke="#ffd93b" stroke-width="5" fill="none" stroke-dasharray="7 2.5"/><circle cx="76" cy="405" r="5" fill="none" stroke="#ffd93b" stroke-width="3"/><text x="76" y="446" font-family="Rubik,Arial,sans-serif" font-size="46" font-weight="800" text-anchor="middle" fill="#ffd93b" stroke="#8a5a00" stroke-width="4" paint-order="stroke">חי</text></g>
 <g id="leaf"><path d="M0 0Q2 -16 12 -24" stroke="#5c3a1c" stroke-width="5" fill="none"/><path d="M12 -24Q10 -52 42 -56Q42 -26 12 -24Z" fill="#4da352"/></g>
+<g class="s2"><path d="M2 150Q-52 160 -48 240Q-46 312 -4 346Q-2 326 12 312Q38 280 32 226Q28 176 2 150Z" fill="var(--hair)"/><path d="M-6 190Q-26 240 -10 304M12 196Q16 240 6 284" stroke="#a35a5c" stroke-width="5" fill="none" stroke-linecap="round"/><g transform="translate(2 156) scale(1.05)"><path d="M0 0Q-30 -30 -34 -4Q-32 24 0 0Q30 -30 34 -4Q32 24 0 0Z" fill="#ffd93b" stroke="#d99a00" stroke-width="2.5"/><circle r="8" fill="#ffb21f"/></g><g transform="translate(172 82) scale(0.8)"><path d="M0 0Q-30 -30 -34 -4Q-32 24 0 0Q30 -30 34 -4Q32 24 0 0Z" fill="#ffd93b" stroke="#d99a00" stroke-width="2.5"/><circle r="8" fill="#ffb21f"/></g></g></g>
 </svg></div>
 <script type="application/json" id="bank">[
 {
